@@ -218,7 +218,7 @@
       '<button id="ccw-close" type="button" aria-label="Close chat">&times;</button></div>' +
       '<div id="ccw-messages" role="log" aria-live="polite" aria-relevant="additions"></div>' +
       '<div id="ccw-inputrow">' +
-      '<input id="ccw-input" type="text" placeholder="Type a message..." aria-label="Type your message" />' +
+      '<input id="ccw-input" type="text" maxlength="1000" placeholder="Type a message..." aria-label="Type your message" />' +
       '<button id="ccw-send" type="button">Send</button></div>';
 
     root.appendChild(bubble);
@@ -456,7 +456,7 @@
     // global: widget.js only ever loads one client's widget per page.
     window.ccwAskFn = function (text) {
       if (!open) togglePanel();
-      document.getElementById("ccw-input").value = text;
+      document.getElementById("ccw-input").value = String(text).slice(0, 1000);
       sendMessage();
     };
   }
